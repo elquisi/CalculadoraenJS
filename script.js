@@ -29,6 +29,21 @@ function borrar() {
     }
 }
 
+// Nueva función para raíz cuadrada
+function raizCuadrada() {
+    try {
+        let numero = parseFloat(pantalla.value);
+        if (numero < 0) {
+            pantalla.value = 'Error';
+        } else {
+            pantalla.value = Math.sqrt(numero);
+        }
+    } catch (error) {
+        pantalla.value = 'Error';
+    }
+    esperandoOperando = true;
+}
+
 function calcular() {
     try {
         // Reemplazar × por * para la evaluación
@@ -84,7 +99,15 @@ document.addEventListener('keydown', function(event) {
         event.preventDefault();
         borrar();
     }
+
+    // R o r para raíz cuadrada
+    if (key.toLowerCase() === 'r') {
+        event.preventDefault();
+        raizCuadrada();
+    }
 });
 
-// Inicializar con 0
-pantalla.value = '0';
+// Inicializar con 0 cuando la página carga
+document.addEventListener('DOMContentLoaded', function() {
+    pantalla.value = '0';
+});
